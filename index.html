@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251d">
+<title>Auto de Contraordenação — OAC</title>
+<style>
+:root{--ink:#17251d;--paper:#f5f0e4;--red:#a52a25;--gold:#c5a45d}
+*{box-sizing:border-box}
+body{margin:0;background:#17251d;color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding:22px 12px 34px}
+.wrap{max-width:560px;margin:0 auto}
+.notice{background:var(--paper);border:7px double var(--ink);padding:22px 19px;box-shadow:0 12px 35px #0007;position:relative}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:12px;font:700 10px/1.35 Arial,sans-serif;letter-spacing:1.1px}
+.seal{width:58px;height:58px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font:900 9px/1.1 Arial,sans-serif;text-align:center;transform:rotate(-12deg);flex-shrink:0}
+h1{text-align:center;font:900 clamp(28px,8vw,40px)/1 Arial,sans-serif;letter-spacing:1px;margin:22px 0 5px}
+.subtitle{text-align:center;text-transform:uppercase;font:700 11px Arial,sans-serif;letter-spacing:2px;color:var(--red)}
+.stamp{margin:19px auto 16px;border:3px solid var(--red);color:var(--red);padding:8px 10px;text-align:center;text-transform:uppercase;font:900 17px Arial,sans-serif;transform:rotate(-2deg);max-width:300px}
+p{font-size:16px;line-height:1.48}
+.lead{text-align:center;font-size:17px}
+.section{border-top:1px solid #8e8879;padding-top:12px;margin-top:14px}
+.label{font:800 10px Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#5a5a4d;margin-bottom:5px}
+.value{font-size:16px;line-height:1.45}
+.charge{background:#e8dfcb;padding:13px;border-left:4px solid var(--red);margin-top:8px}
+.charge strong{font-family:Arial,sans-serif}
+.fine{margin:20px 0 8px;text-align:center;color:var(--red);font:900 20px/1.15 Arial,sans-serif;text-transform:uppercase}
+.small{text-align:center;font:11px/1.45 Arial,sans-serif;color:#555;margin-top:18px}
+button{display:block;width:100%;margin:20px 0 0;border:0;background:var(--red);color:white;padding:16px 12px;font:900 15px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;border-radius:3px}
+button:active{transform:scale(.99)}
+.result{display:none;margin-top:15px;background:#17251d;color:#fff;padding:17px;text-align:center;border-radius:3px;font:700 16px/1.45 Arial,sans-serif}
+.result.show{display:block;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.footer{text-align:center;color:#e9e3d6;font:10px/1.5 Arial,sans-serif;margin:16px 0 0;letter-spacing:.7px}
+@media(min-width:480px){.notice{padding:28px 30px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <article class="notice">
+  <div class="topline">
+   <div>O.A.C.<br>OBSERVATÓRIO DO ABASTECIMENTO CERVEJEIRO</div>
+   <div class="seal">SERVIÇO<br>DE<br>FISCALIZAÇÃO</div>
+  </div>
+  <h1>AUTO DE<br>CONTRAORDENAÇÃO</h1>
+  <div class="subtitle">Notificação oficial — ocorrência cervejeira</div>
+  <div class="stamp">Infração detetada</div>
+  <p class="lead">Na sequência de uma fiscalização de rotina, foi detetada uma situação de elevada gravidade e manifesta falta de planeamento.</p>
+
+  <div class="section">
+   <div class="label">Infração n.º 001</div>
+   <div class="value"><strong>Posse de abre-caricas sem cerveja disponível.</strong></div>
+  </div>
+  <div class="section">
+   <div class="label">Factos apurados</div>
+   <div class="value">O infrator encontra-se na posse de um abre-caricas perfeitamente funcional, mas não assegurou a existência de qualquer cerveja para abrir.</div>
+  </div>
+  <div class="section">
+   <div class="label">Enquadramento</div>
+   <div class="charge"><strong>Artigo 0.º — Lei da Utilidade Óbvia</strong><br>
+   «Um abre-caricas sem cerveja é apenas um objeto redondo com expectativas frustradas.»</div>
+  </div>
+  <div class="section">
+   <div class="label">Sanção aplicada</div>
+   <div class="value">Aquisição imediata de cerveja, em quantidade suficiente para devolver a este equipamento a sua razão de existir.</div>
+  </div>
+  <div class="fine">A multa só pode ser paga em cerveja.</div>
+  <p class="lead"><strong>Não tente contestar.</strong><br>O abre-caricas não tem culpa.</p>
+
+  <button type="button" id="pay">REGULARIZAR INFRAÇÃO 🍺</button>
+  <div class="result" id="result" role="status" aria-live="polite">
+   Pagamento pendente.<br><br>
+   Dirija-se ao estabelecimento mais próximo, adquira cerveja e regresse com provas.<br><br>
+   O equipamento agradece. A fiscalização estará atenta.
+  </div>
+  <div class="small">Esta notificação é fictícia. A sede, infelizmente, pode ser real.</div>
+ </article>
+ <div class="footer">O.A.C. · PELO DIREITO À CERVEJA E À UTILIDADE DOS ABRE-CARICAS</div>
+</main>
+<script>
+document.getElementById('pay').addEventListener('click',function(){
+ const r=document.getElementById('result');
+ r.classList.add('show');
+ this.textContent='PAGAMENTO AINDA NÃO RECEBIDO 🍻';
+});
+</script>
+</body>
+</html>
